@@ -119,6 +119,7 @@ nav{border-radius:20px 20px 0 0}nav button{font-size:12px;padding:5px 2px}nav bu
 .donut{width:150px;height:150px;border-radius:50%;margin:10px auto 12px;-webkit-mask:radial-gradient(circle,#0000 38%,#000 39%);mask:radial-gradient(circle,#0000 38%,#000 39%)}
 .filebtn{display:inline-block;border:1.5px solid var(--line);border-radius:13px;padding:7px 10px;cursor:pointer;position:relative}.filebtn input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .seg button{font-size:13px;padding:8px 2px}.range{display:flex;align-items:center;gap:8px;margin-bottom:10px}.range input{flex:1;min-width:0;margin:0;text-align:center;background:var(--card)}
+.bulk{gap:8px;margin-bottom:8px}.bulk button{flex:1}.stick{position:sticky;bottom:0;z-index:2}
 </style>
 </head>
 <body>
@@ -208,6 +209,18 @@ const P={
  jejak:['#d8a47f','<ellipse cx="7" cy="19" rx="3.5" ry="5"/><ellipse cx="15" cy="10" rx="4" ry="5.5"/><ellipse cx="26" cy="10" rx="4" ry="5.5"/><ellipse cx="34" cy="19" rx="3.5" ry="5"/><path d="M20 19q7 0 11 9 3 9-5 8-6-3-12 0-8 1-5-8 4-9 11-9z"/>'],
  emas:['#ffd95e','<path d="M3 34l5-11h11l5 11zM16 34l5-11h11l5 11zM10 22l5-11h11l5 11z"/><path fill="none" d="M17 16h6M10 28h5M24 28h5M34 6v8M30 10h8"/>'],
  kopi:['#fff','<path d="M6 17h24v9q0 9-9 9h-6q-9 0-9-9z"/><path fill="none" d="M30 20q8-1 7 5t-9 5M13 12q-3-3 0-7M20 12q-3-3 0-7M4 37h29"/><path fill="#a8714f" d="M8 18h20q-2 5-10 4t-10-4z"/>'],
+ buahsayur:['#f7a99a','<path d="M11 17q-9-3-9 8 2 11 7 10l2-1 2 1q6 1 7-10 0-11-9-8z"/><path fill="#b7d98b" d="M11 16q-1-7 7-8 0 8-7 8z"/><path fill="#e4f0c8" d="M26 24l-1 12h8l-1-12"/><path fill="#b7d98b" d="M24 26q-7 0-4-7-2-7 6-7 3-6 9-1 6 1 3 8 3 7-6 7z"/>'],
+ sayurcabe:['#f7a99a','<path fill="#b7d98b" d="M8 36Q-1 25 4 12q4 2 5 6 0-9 5-13 7 9 2 19l-5 12z"/><path fill="none" d="M9 34l2-18"/><path fill="#ef7b6c" d="M18 13q8-2 7 8-1 11-8 16 3-8 1-13-2-9 0-11z"/><path fill="none" d="M21 13q-1-5 3-7"/><circle cx="31" cy="28" r="8"/><path fill="#b7d98b" d="M31 17l2 3 4 0-3 2 0 3-3-2-3 2 0-3-3-2 4 0z"/>'],
+ parfum:['#f8c6dc','<path d="M9 19q0-4 4-4h14q4 0 4 4v13q0 4-4 4H13q-4 0-4-4z"/><path fill="#c3cbd6" d="M16 9h8v6h-8z"/><path fill="#ffe29a" d="M14 4h12v5H14z"/><path fill="#fff" d="M14 22h12v8H14z"/><path fill="none" d="M31 6h.5M35 10h.5M31 12h.5M35 4h.5"/>'],
+ snack:['#ffd37a','<path d="M9 7l3-3 3 3 3-3 3 3 3-3 3 3 4-2q-4 15 0 31l-4-2-3 3-3-3-3 3-3-3-3 3-4-2q4-15 0-31z"/><ellipse fill="#f7a99a" cx="20" cy="20" rx="9" ry="8"/><path fill="#fff6c9" d="M15 20q5-7 10-1-4 6-10 1z"/><path fill="none" d="M15 32h10"/>'],
+ perabot:['#d8a47f','<path fill="#ffe29a" d="M6 14l3-10h8l3 10z"/><path fill="none" d="M13 14v9"/><path d="M4 23h18v12H4z"/><path fill="none" d="M4 29h18M12 26h2M12 32h2M6 35v3M20 35v3"/><path fill="#bcd9f2" d="M27 6h5v17h-5z"/><path fill="#a9c6a0" d="M25 23h12v6H25z"/><path fill="none" d="M27 29v9M35 29v9"/>'],
+ sabunodol:['#f8c6dc','<path d="M3 27q0-5 5-5h7q5 0 5 5v4q0 5-5 5H8q-5 0-5-5z"/><circle fill="#fff" cx="7" cy="14" r="3.5"/><circle fill="#fff" cx="14" cy="17" r="2.5"/><circle fill="#fff" cx="13" cy="8" r="2"/><path fill="#bcd9f2" d="M22 5h15l-3 25h-9z"/><path fill="#fff" d="M25 30h9v6h-9z"/><path fill="#f7a99a" d="M24 12h11l-1 9h-9z"/>'],
+ mobilmotor:['#f7a99a','<path d="M2 17v-6l4-1 4-6h12l4 6 4 1v7z"/><path fill="#cfe8f5" d="M10 10l2-3h9l2 3z"/><circle fill="#8d857e" cx="9" cy="18" r="3"/><circle fill="#8d857e" cx="24" cy="18" r="3"/><circle fill="#8d857e" cx="16" cy="33" r="4.5"/><circle fill="#8d857e" cx="34" cy="33" r="4.5"/><path fill="#9fd3cf" d="M16 31q0-8 8-7l2 4 4-1-2-8h4l4 14q-6-4-8 3H21q-1-5-5-5z"/><path fill="none" d="M29 19h6"/>'],
+ bukupensil:['#bcd9f2','<path d="M4 7q0-2 3-2h17v30H8q-4 0-4-3z"/><path fill="#fff" d="M4 32q0-3 4-3h16v6H8q-4 0-4-3z"/><path fill="#ffe29a" d="M9 11h10v7H9z"/><path fill="#ffd37a" d="M29 10h7v19l-3.500 8-3.500-8z"/><path fill="#f7a99a" d="M29 10V7q0-3 3.500-3T36 7v3z"/><path fill="none" d="M29 29h7"/>'],
+ dalaman:['#f8c6dc','<path d="M4 9q9-2 14 6 1 6-6 6-8 0-8-12zM36 9q-9-2-14 6-1 6 6 6 8 0 8-12z"/><path fill="none" d="M4 9V4M36 9V4M18 16q2-2 4 0"/><path fill="#bcd9f2" d="M8 26q12 2 24 0l-1 5q-7 1-9 7h-4q-2-6-9-7z"/>'],
+ hijab:['#d9cdf0','<path d="M20 3Q8 3 8 17q0 9-5 17 8 5 17 3 9 2 17-3-5-8-5-17Q32 3 20 3z"/><ellipse fill="#ffd9bd" cx="20" cy="17" rx="7" ry="9"/><path fill="none" d="M17 16h.5M23 16h.5M17 21q3 2 6 0M13 25q7 7 18 4"/><circle fill="#ffe29a" cx="24" cy="29" r="1.8"/>'],
+ kaoskaki:['#9fd3cf','<path d="M9 4h11v18l-8 10q-4 4-8 0t0-8l5-6z"/><path d="M23 6h11v18l-8 10q-4 4-8 0t0-8l5-6z"/><path fill="#fff" d="M9 4h11v5H9zM23 6h11v5H23z"/><path fill="#f7a99a" d="M6 22q6 0 6 9-5 5-8 1t2-10zM20 24q6 0 6 9-5 5-8 1t2-10z"/>'],
+ perhiasan:['#ffd95e','<path fill="none" d="M5 4q0 17 15 18Q35 21 35 4"/><path fill="#f8c6dc" d="M20 21l4 4-4 6-4-6z"/><circle fill="none" cx="10" cy="31" r="6.5" stroke="#d9a520" stroke-width="3.500"/><path fill="#bcd9f2" d="M6 24l2-3h4l2 3-4 4z"/><circle cx="30" cy="31" r="3"/><circle cx="35" cy="26" r="2"/>'],
  rs:['#e4ecf7','<path d="M7 36V11l13-7 13 7v25z"/><path fill="#f7a99a" d="M17 9h6v4h4v5h-4v4h-6v-4h-4v-5h4z"/><path fill="#bcd9f2" d="M11 25h5v5h-5zM24 25h5v5h-5z"/><path fill="#d8a47f" d="M17 36v-8h6v8"/><path fill="none" d="M3 36h34"/>'],
  dapur:['#c3cbd6','<path fill="#f7a99a" d="M6 21h22v10q0 5-5 5H11q-5 0-5-5z"/><path fill="none" d="M2 24h4M28 24h4"/><path d="M5 17q12-7 24 0v4H5z"/><circle fill="#3f3a36" cx="17" cy="11" r="2"/><path fill="#d8a47f" d="M33 18l2-14h3l-2 15z"/><ellipse cx="33" cy="25" rx="4" ry="7"/>'],
  ortu:['#ffd9bd','<path fill="#a9c6a0" d="M2 36q0-13 10-13t9 13z"/><path fill="#d9cdf0" d="M20 36q0-13 9-13t9 13z"/><circle cx="12" cy="15" r="7"/><circle cx="29" cy="15" r="7"/><path fill="#e8e4df" d="M5 14q0-9 7-8t7 8q-5-5-14 0z"/><path fill="#e8e4df" d="M22 17q-2-13 7-12t7 12q-3-9-14 0z"/><circle fill="#e8e4df" cx="29" cy="5" r="3.5"/><path fill="none" d="M8 16h3M14 16h3M11 16h3"/>'],
@@ -258,7 +271,7 @@ const P={
 };
 const ic=(k,c='')=>k&&!P[k]?`<span class="ic emo ${c}" aria-hidden="true">${esc(k)}</span>`:`<svg class="ic ${c}" viewBox="0 0 40 40" aria-hidden="true" fill="${(P[k]||P.coin)[0]}" stroke="#3f3a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(P[k]||P.coin)[1]}</svg>`;
 const EMOJI=[['Makanan & minuman', '🍚 🍛 🍜 🍲 🍝 🍱 🍣 🍙 🥟 🍢 🍡 🥘 🥗 🍳 🥞 🧇 🍞 🥐 🥖 🥪 🌭 🍔 🍟 🍕 🌮 🌯 🍗 🍖 🥩 🥚 🧀 🍿 🧂 🥫 🍦 🍨 🍩 🍪 🎂 🍰 🧁 🍫 🍬 🍭 🍮 🍯 🥛 🍼 ☕ 🍵 🧃 🥤 🧋 🧊'], ['Buah & sayur', '🍎 🍏 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🌽 🥕 🧄 🧅 🥔 🍠 🍄 🥜'], ['Rumah & tagihan', '🏠 🏡 🏢 🔑 🛋️ 🛏️ 🚿 🛁 🚽 🧻 🧼 🧽 🧹 🧺 🧴 🪥 🗑️ 💡 🔌 🔋 💧 🔥 ❄️ 📶 📺 📻 ☎️ 📱 💻 🖥️ 🖨️ 🔧 🔨 🪛 🧰 🪴 🧾 📮'], ['Belanja & pakaian', '🛒 🛍️ 📦 👕 👔 👖 👗 🧥 🧦 🧤 🧣 👒 🧢 🧕 👟 👞 👠 👡 🥾 👜 👛 🎒 👓 🕶️ ⌚ 💍 💎 💄 💅 🪞 🧵 🧶'], ['Transportasi & liburan', '🚗 🚕 🚙 🚌 🚐 🚚 🏍️ 🛵 🚲 🛴 🚆 🚇 🚄 ✈️ 🚢 ⛵ 🚁 ⛽ 🅿️ 🛞 🚦 🗺️ 🧳 🏨 ⛺ 🏖️ 🏝️ ⛰️ 🎡 🎢 🕌 ⛪'], ['Kesehatan & perawatan', '💊 💉 🩺 🩹 🌡️ 🦷 👁️ 🏥 🚑 😷 💆 💇 🧖 🏃 🚴 🏊 🧘 🏋️ ❤️'], ['Hiburan & hobi', '🎮 🕹️ 🎲 🧩 🎬 🎥 🍿 🎤 🎧 🎵 🎸 🎹 🎨 🖌️ 📷 📚 📖 📰 🎟️ 🎭 ⚽ 🏀 🏐 🏸 🏓 🎾 🎣 🌱 🌸 🌹 💐 🪁 🧸'], ['Keluarga, hewan, pendidikan', '👶 🧒 👧 👦 👨 👩 👵 👴 👨\u200d👩\u200d👧 🤝 🐱 🐶 🐰 🐹 🐦 🐠 🐔 🐐 🐄 🐾 🎓 🏫 ✏️ 🖊️ 📝 📐 🧮 💼'], ['Uang & lainnya', '💰 💵 💸 💳 🪙 🏦 🏧 📈 📉 🐷 🎁 🎉 🎊 🧧 💌 🤲 🕋 🌙 📿 🛡️ ⭐ ✨ ✅ ❓ 📌 🔔 🗓️ ⚙️']];
-const pickIcon=(k,cur)=>`<label><input type="radio" name="icon" value="${k}" ${k===cur?'checked':''}>${ic(k)}</label>`;
+const pickIcon=(k,cur,name='icon')=>`<label><input type="radio" name="${name}" value="${k}" ${k===cur?'checked':''}>${ic(k)}</label>`;
 const WI={wallet:'Dompet',cash:'Uang tunai',bank:'Bank',phone:'E-wallet',basket:'Belanja',shield:'Dana darurat',home:'Rumah',gift:'Hadiah',coin:'Koin'};
 const wicon=w=>w?.icon||({tunai:'cash',bank:'bank',ewallet:'phone'})[w?.id]||'wallet';
 const cicon=(c,type)=>meta.icons?.[type+':'+c]||(type==='tr'&&(meta.icons?.['out:'+c]||meta.icons?.['in:'+c]))||[[/tabungan/i,'investasi'],[/tarik/i,'cash'],[/isi saldo|top ?up/i,'phone'],[/makan|minum|jajan|kopi/i,'food'],[/transport|bensin|parkir|ojek/i,'car'],[/tagihan|listrik|air|kos|sewa|pulsa|internet/i,'bill'],[/belanja/i,'bag'],[/hibur|main|game|nonton/i,'game'],[/sehat|obat|dokter/i,'health'],[/bonus|hadiah|nafkah/i,'gift'],[/gaji/i,'cash'],[/usaha|jual/i,'basket']].find(x=>x[0].test(c))?.[1]||'coin';
@@ -502,7 +515,7 @@ function render(){
  $('view').innerHTML=views[tab]();
  document.body?.classList.toggle('home',tab==='home');
  document.body?.classList.toggle('shop',tab==='shop');
- $('add').hidden=tab==='percent'||(tab==='shop'&&!folder);
+ $('add').hidden=tab==='percent'||tab==='cats'||(tab==='shop'&&!folder);
  $('add').setAttribute('aria-label',tab==='shop'?'Tambah barang':'Tambah transaksi');
  document.body?.classList.toggle('history',tab==='history');
  $('nav').innerHTML=[['home','home','Beranda'],['wallets','wallet','Dompet'],['shop','basket','Belanja'],['calendar','cal','Kalender'],['percent','chart','Persentase']].map(([k,i,l])=>`<button data-tab="${k}" class="${k===(['history','cats'].includes(tab)?'home':tab)?'on':''}">${ic(i)}${l}</button>`).join('');
@@ -521,7 +534,10 @@ function open(title,body,submit,del){
 }
 function done(){$('dlg').close();render()}
 
-const newCat=()=>`<button type="button" class="wide" data-newcat>+ Buat kategori baru</button><div id="newBox" hidden><input name="newname" placeholder="Nama kategori" maxlength="30" aria-label="Nama kategori baru"><div class="note out" id="newErr"></div><div class="mut">Pilih ikon</div><div class="icons">${Object.keys(P).filter(k=>!UI.includes(k)&&!WALLET_ICONS.includes(k)).map(k=>`<label><input type="radio" name="newicon" value="${k}">${ic(k)}</label>`).join('')}${EMOJI.flatMap(([,l])=>l.split(' ')).map(k=>`<label><input type="radio" name="newicon" value="${k}">${ic(k)}</label>`).join('')}</div><button type="button" class="wide pri" data-newsave>Simpan kategori</button></div>`;
+const HAND=['buahsayur','sayurcabe','parfum','snack','perabot','sabunodol','mobilmotor','bukupensil','dalaman','hijab','kaoskaki','perhiasan','sayur','buah','susu','mainan','gaji','isidompet','pulsa','mobil','motor','bensin','servis','pajak','pakaian','jajan','bumbu','keranjang','terima','beri','amplop','kado','cepatsaji','bayi','alattulis','alatmakan','elektronik','rumahku','laundry','kartu','gas','minyak','beras','obat','listrik','mebel','kesehatan','pendidikan','makeup','skincare','mandi','sepeda','pesawat','tv','sabun','bukuku','bpjs','popok','keluarga','investasi','pesta','pot','kamera','jejak','emas','kopi','rs','dapur','ortu','tetes','bonus','gigi','ketupat','daging','sapi','celengan','kue','haircare','nailcare','facial','pijat','taman','dokumen','infaq','kabah','pulau'];
+const catIcons=(cur,name='icon')=>{const grid=(t,a)=>`<div class="mut">${t}</div><div class="icons">${a.map(k=>pickIcon(k,cur,name)).join('')}</div>`;
+ return `<div class="picker">${grid('Gambar tangan',HAND)}${grid('Ikon lainnya',Object.keys(P).filter(k=>!UI.includes(k)&&!HAND.includes(k)))}${EMOJI.map(([g,l])=>grid(g,l.split(' '))).join('')}</div>`};
+const newCat=()=>`<button type="button" class="wide" data-newcat>+ Buat kategori baru</button><div id="newBox" hidden><input name="newname" placeholder="Nama kategori" maxlength="30" aria-label="Nama kategori baru"><div class="note out" id="newErr"></div><div class="mut">Pilih ikon</div>${catIcons('','newicon')}<label>Atau ketik emoji lain dari keyboard<input name="newemoji" maxlength="8"></label><button type="button" class="wide pri stick" data-newsave>Simpan kategori</button></div>`;
 function txForm(id,preset,saved){
  const old=allTx().find(t=>t.id===id);
  const t=old||{...{type:'out',amt:0,wallet:(meta.wallets.find(w=>(w.group||'cashflow')==='cashflow')||meta.wallets[0]).id,to:meta.wallets[1]?.id,cat:'',date:tab==='calendar'?day:today(),time:new Date().toTimeString().slice(0,5),note:''},...preset};
@@ -538,17 +554,17 @@ function txForm(id,preset,saved){
    const m=v.date.slice(0,7),om=old?.date.slice(0,7);
    if(om){months[om]=months[om].filter(x=>x.id!==old.id);if(om!==m)saveMonth(om)}
    (months[m]=months[m]||[]).push(n);saveMonth(m);month=m;day=v.date;preset?.done?.();
-   // catatan baru: form tetap terbuka, hanya nominal yang dikosongkan
-   if(!old&&!preset?.once)return ()=>{txForm(undefined,{type:n.type,wallet:n.wallet,to:v.to,cat:n.cat,date:n.date,time:n.time,note:v.note},amt);$('dlg').scrollTop=0}},
+   // catatan baru: form tetap terbuka, nominal dan catatan dikosongkan
+   if(!old&&!preset?.once)return ()=>{txForm(undefined,{type:n.type,wallet:n.wallet,to:v.to,cat:n.cat,date:n.date,time:n.time,note:''},amt);$('dlg').scrollTop=0}},
   old&&(()=>{const m=old.date.slice(0,7);months[m]=months[m].filter(x=>x.id!==old.id);saveMonth(m)}));
  const els=$('form').elements,sync=()=>{const tr=els.type.value==='tr';$('toBox').hidden=!tr;$('fromLabel').textContent=tr?'Dari dompet':'Dompet'};
  $('form').querySelector('[data-newsave]').onclick=()=>{const name=els.newname.value.trim(),type=els.type.value,k=type==='tr'?'out':type,err=$('newErr');
   if(!name)return err.textContent='Isi nama kategorinya dulu.';
   if(meta.cats[k].includes(name)||(type==='tr'&&meta.cats.in.includes(name)))return err.textContent='Nama itu sudah ada.';
-  meta.cats[k].push(name);meta.icons=meta.icons||{};meta.icons[k+':'+name]=els.newicon.value||'coin';saveMeta();
-  $('catGrid').innerHTML=catList(type,name);els.newname.value='';err.textContent='';$('newBox').hidden=true;closePick();fillDrops()};
+  meta.cats[k].push(name);meta.icons=meta.icons||{};meta.icons[k+':'+name]=els.newemoji.value.trim()||els.newicon.value||'coin';saveMeta();
+  $('catGrid').innerHTML=catList(type,name);els.newname.value='';els.newemoji.value='';err.textContent='';$('newBox').hidden=true;closePick();fillDrops()};
  $('form').querySelector('[data-newcat]').onclick=()=>{$('newBox').hidden=!$('newBox').hidden;if(!$('newBox').hidden)els.newname.focus()};
- els.newname.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('form').querySelector('[data-newsave]').click()}};
+ els.newemoji.onkeydown=els.newname.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('form').querySelector('[data-newsave]').click()}};
  $('form').querySelector('.types').onchange=()=>{$('catGrid').innerHTML=catList(els.type.value);fillDrops();sync()};sync();
 }
 function goodsForm(id,preset){
@@ -664,7 +680,7 @@ const acts={
  pcat:id=>{pf.cat=[id];render()},
  preset:()=>{pf={type:[],cat:[],wallet:[]};render()},
  settings:()=>{if(!ready)return;$('form').innerHTML='<h2>Pengaturan</h2><p><button type="button" data-act="cats">Atur kategori</button> <button type="button" data-act="export">Unduh CSV</button></p><p class="mut">Cadangan menyimpan semua dompet, catatan, kategori, dan daftar belanja dalam satu file.</p><p><button type="button" data-act="backup">⬇️ Cadangkan</button> <label class="filebtn">⬆️ Pulihkan<input type="file" id="restoreFile" accept=".json,application/json"></label></p><button type="button" id="cancel">Tutup</button>';$('dlg').showModal()},
- pick:()=>open('Tampilkan saldo dari',meta.wallets.map(w=>`<label class="row item"><span>${esc(w.name)} · ${rp(balance(w.id))}</span><input type="checkbox" name="w_${esc(w.id)}" style="width:22px;height:22px" ${(meta.hidden||[]).includes(w.id)?'':'checked'}></label>`).join(''),v=>{const h=meta.wallets.filter(w=>!v['w_'+w.id]).map(w=>w.id);if(h.length===meta.wallets.length)return 'Pilih minimal satu dompet.';meta.hidden=h;saveMeta()}),
+ pick:()=>{open('Tampilkan saldo dari',`<div class="row bulk"><button type="button" data-all="1">Pilih semua</button><button type="button" data-all="">Hapus semua</button></div>`+meta.wallets.map(w=>`<label class="row item"><span>${esc(w.name)} · ${rp(balance(w.id))}</span><input type="checkbox" name="w_${esc(w.id)}" style="width:22px;height:22px" ${(meta.hidden||[]).includes(w.id)?'':'checked'}></label>`).join(''),v=>{const h=meta.wallets.filter(w=>!v['w_'+w.id]).map(w=>w.id);if(h.length===meta.wallets.length)return 'Pilih minimal satu dompet.';meta.hidden=h;saveMeta()});$('form').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>$('form').querySelectorAll('input[name^=w_]').forEach(i=>i.checked=!!b.dataset.all))},
  wallet:(id,el)=>{
   const i=meta.wallets.findIndex(w=>w.id===id),old=meta.wallets[i],w=old||{},group=w.group||(old?'cashflow':el?.dataset.group)||'cashflow';
   open(old?'Ubah dompet':'Dompet baru',
@@ -702,9 +718,8 @@ const acts={
  cats:()=>{$('dlg').open&&$('dlg').close();tab='cats';render();scrollTo(0,0)},
  catEdit:(old,el)=>{
   const type=el.dataset.type,cur=old?cicon(old,type):'coin';
-  const keys=Object.keys(P).filter(k=>!UI.includes(k));
   open(old?'Ubah kategori':'Kategori '+({out:'pengeluaran',in:'pemasukan',tr:'transfer'})[type]+' baru',
-   field('Nama kategori','name',old||'','maxlength="30"')+drop('Ikon',`<div class="picker"><div class="mut">Gambar tangan</div><div class="icons">${['sayur','buah','susu','mainan','gaji','isidompet','pulsa','mobil','motor','bensin','servis','pajak','pakaian','jajan','bumbu','keranjang','terima','beri','amplop','kado','cepatsaji','bayi','alattulis','alatmakan','elektronik','rumahku','laundry','kartu','gas','minyak','beras','obat','listrik','mebel','kesehatan','pendidikan','makeup','skincare','mandi','sepeda','pesawat','tv','sabun','bukuku','bpjs','popok','keluarga','investasi','pesta','pot','kamera','jejak','emas','kopi','rs','dapur','ortu','tetes','bonus','gigi','ketupat','daging','sapi','celengan','kue','haircare','nailcare','facial','pijat','taman','dokumen','infaq','kabah','pulau'].map(k=>pickIcon(k,cur)).join('')}</div><div class="mut">Ikon lainnya</div><div class="icons">${keys.filter(k=>!['sayur','buah','susu','mainan','gaji','isidompet','pulsa','mobil','motor','bensin','servis','pajak','pakaian','jajan','bumbu','keranjang','terima','beri','amplop','kado','cepatsaji','bayi','alattulis','alatmakan','elektronik','rumahku','laundry','kartu','gas','minyak','beras','obat','listrik','mebel','kesehatan','pendidikan','makeup','skincare','mandi','sepeda','pesawat','tv','sabun','bukuku','bpjs','popok','keluarga','investasi','pesta','pot','kamera','jejak','emas','kopi','rs','dapur','ortu','tetes','bonus','gigi','ketupat','daging','sapi','celengan','kue','haircare','nailcare','facial','pijat','taman','dokumen','infaq','kabah','pulau'].includes(k)).map(k=>pickIcon(k,cur)).join('')}</div>${EMOJI.map(([g,l])=>`<div class="mut">${g}</div><div class="icons">${l.split(' ').map(e=>pickIcon(e,cur)).join('')}</div>`).join('')}</div>`+field('Atau ketik emoji lain dari keyboard','emoji',P[cur]||EMOJI.some(([,l])=>l.split(' ').includes(cur))?'':cur,'maxlength="8"')),
+   field('Nama kategori','name',old||'','maxlength="30"')+drop('Ikon',`${catIcons(cur)}`+field('Atau ketik emoji lain dari keyboard','emoji',P[cur]||EMOJI.some(([,l])=>l.split(' ').includes(cur))?'':cur,'maxlength="8"')),
    v=>{const name=v.name.trim();if(!name)return 'Isi namanya dulu.';if(name!==old&&meta.cats[type].includes(name))return 'Nama itu sudah ada.';
     meta.icons=meta.icons||{};
     if(old){delete meta.icons[type+':'+old];meta.cats[type]=meta.cats[type].map(c=>c===old?name:c);
