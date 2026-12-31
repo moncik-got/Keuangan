@@ -541,7 +541,7 @@ const newCat=()=>`<button type="button" class="wide" data-newcat>+ Buat kategori
 function txForm(id,preset,saved){
  const old=allTx().find(t=>t.id===id);
  const t=old||{...{type:'out',amt:0,wallet:(meta.wallets.find(w=>(w.group||'cashflow')==='cashflow')||meta.wallets[0]).id,to:meta.wallets[1]?.id,cat:'',date:tab==='calendar'?day:today(),time:new Date().toTimeString().slice(0,5),note:''},...preset};
- const toId=t.to&&meta.wallets.some(w=>w.id===t.to)?t.to:meta.wallets.find(w=>w.id!==t.wallet)?.id;
+ const toId=t.to&&t.to!==t.wallet&&meta.wallets.some(w=>w.id===t.to)?t.to:meta.wallets.find(w=>w.id!==t.wallet)?.id;
  const catList=(type,pick=t.cat)=>{const a=type==='tr'?[...new Set([...meta.cats.out,...meta.cats.in])]:meta.cats[type],l=t.cat&&!a.includes(t.cat)&&type===t.type?[t.cat,...a]:a,sel=l.includes(pick)?pick:l[0];
   return l.map(c=>`<label><input type="radio" name="cat" value="${esc(c)}" ${c===sel?'checked':''}>${ic(cicon(c,type))}<span>${esc(c)}</span></label>`).join('')};
  const wList=(name,sel)=>`<div class="wlist">${meta.wallets.map((w,i)=>{const [bg,br]=TINT[(w.color??i)%TINT.length];return `<label style="background:${bg};border-color:${br}"><input type="radio" name="${name}" value="${esc(w.id)}" ${w.id===sel?'checked':''}>${ic(wicon(w))}<span>${esc(w.name)}</span></label>`}).join('')}</div>`;
@@ -745,7 +745,7 @@ const acts={
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-tab],[data-act],#add,#cancel,#del');if(!t)return;
  if(t.dataset.tab){folder='';tab=t.dataset.tab;render();scrollTo(0,0)}
- else if(t.id==='add')tab==='shop'?goodsForm():txForm();
+ else if(t.id==='add')tab==='shop'?goodsForm():txForm(undefined,tab==='history'&&f.wallet?{wallet:f.wallet}:undefined);
  else if(t.id==='cancel')$('dlg').close();
  else if(t.id==='del'){if(t.textContent!=='Yakin hapus?'){t.textContent='Yakin hapus?';return}const err=onDelete();if(err)$('err').textContent=err;else done()}
  else acts[t.dataset.act](t.dataset.id,t);
