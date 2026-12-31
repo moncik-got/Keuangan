@@ -120,6 +120,7 @@ nav{border-radius:20px 20px 0 0}nav button{font-size:12px;padding:5px 2px}nav bu
 .filebtn{display:inline-block;border:1.5px solid var(--line);border-radius:13px;padding:7px 10px;cursor:pointer;position:relative}.filebtn input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .seg button{font-size:13px;padding:8px 2px}.range{display:flex;align-items:center;gap:8px;margin-bottom:10px}.range input{flex:1;min-width:0;margin:0;text-align:center;background:var(--card)}
 .bulk{gap:8px;margin-bottom:8px}.bulk button{flex:1}.stick{position:sticky;bottom:0;z-index:2}
+.pinned{position:sticky;top:0;z-index:4;background:var(--bg);margin:-10px -12px 0;padding:10px 12px 8px}
 </style>
 </head>
 <body>
@@ -416,7 +417,7 @@ const views={
  history(){
   const cats=[...new Set([...meta.cats.out,...meta.cats.in,...allTx().map(t=>t.cat).filter(Boolean)])],label=per==='all'?'Semua waktu':range()[2];
   const active=[f.type&&{in:'Pemasukan',out:'Pengeluaran',tr:'Transfer'}[f.type],f.cat,f.wallet&&wname(f.wallet)].filter(Boolean);
-  return `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Semua transaksi</h1><button class="icbtn" data-act="filter" aria-label="Filter lain">${ic('filter','sm')}</button></div>
+  return `<div class="row pinned"><h1 style="margin:0">Semua transaksi</h1><button class="icbtn" data-act="filter" aria-label="Filter lain">${ic('filter','sm')}</button></div>
   <div class="seg">${[['all','Semua'],['d','Harian'],['w','Mingguan'],['m','Bulanan'],['y','Tahunan'],['c','Khusus']].map(([k,l])=>`<button data-act="per" data-id="${k}" class="${per===k?'on':''}">${l}</button>`).join('')}</div>
   ${per==='c'?customPick('h'):`<div class="row" style="margin-bottom:10px">${per==='all'?'<span></span>':'<button class="icbtn" data-act="shift" data-d="-1" aria-label="Sebelumnya">‹</button>'}<b>${label}</b>${per==='all'?'<span></span>':'<button class="icbtn" data-act="shift" data-d="1" aria-label="Berikutnya">›</button>'}</div>`}
   ${active.length?`<div class="row" style="margin-bottom:10px"><span class="mut">Filter: ${esc(active.join(', '))}</span><button data-act="reset">Hapus</button></div>`:''}<div class="card" id="results">${results()}</div>`;
